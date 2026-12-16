@@ -1,33 +1,27 @@
 # shop-tests
 
-The starter project of **Lab-06: Testing in Java Web Applications (JUnit, Mockito)**.
+A small Spring Boot shop application for **Lab 06: Testing in Java Web Applications (JUnit, Mockito)**. This branch contains the unit testing work for Tasks 1–3.
 
-It is a small shop application that works, and it has **no tests at all**. Writing them is the lab:
-`src/test` is empty on purpose.
-
-> CI status: _add the link to your green GitHub Actions run here (Task 5)._
+> CI status pending. A successful GitHub Actions run has yet to be verified.
 
 ## What you need
 
-| Tool   | Version | Check with |
-|--------|---------|------------|
-| JDK    | 25      | `java -version` |
-| Maven  | 3.9     | not needed, the project brings `./mvnw` |
-| Git    | any     | `git --version` |
-| Docker | any     | `docker version`, needed for Task 5 only |
+| Tool | Requirement |
+|------|-------------|
+| JDK | 25. Check with `java -version`. |
+| Maven | The included Maven Wrapper manages Maven. |
+| Git | Use Git to obtain the project checkout. |
+
+The current unit tests and the development profile run without Docker.
 
 ## First steps
 
-```bash
-unzip shop-tests.zip && cd shop-tests
-chmod +x mvnw                    # macOS and Linux only: a zip file loses the "executable" flag
-git init && git add . && git commit -m "starter"
+From the Git checkout, open the `shop-tests` directory. On macOS or Linux, run `chmod +x mvnw` if the wrapper is missing its executable permission.
 
-./mvnw -q verify                 # BUILD SUCCESS, there are no tests yet
-./mvnw spring-boot:run           # the application on http://localhost:8080
-```
+Use the Maven Wrapper to start the application at <http://localhost:8080>.
 
-On Windows type `mvnw` or `.\mvnw` instead of `./mvnw`.
+- On macOS or Linux, run `./mvnw spring-boot:run`.
+- In Windows PowerShell, run `.\mvnw.cmd spring-boot:run`.
 
 ## Try the application
 
@@ -100,7 +94,7 @@ edu.itc.shop
 │                ProductNotFoundException, InsufficientStockException, PriceUnavailableException
 ├── repository/  ProductRepository                        Spring Data JPA
 ├── web/         ProductController (/api/products), ApiExceptionHandler, dto/ ProductDto, CreateProduct
-│                ProductPageController (/products/{sku})  the HTML page of the challenge's end-to-end test
+│                ProductPageController (/products/{sku})  the public product page
 ├── security/    SecurityConfig, JwtFilter, JwtService, JwtClaims
 └── util/        MoneyFormatter
 ```
@@ -118,37 +112,32 @@ edu.itc.shop
 
 - `src/main/resources/application.yml` holds the real settings and no secret.
 - `src/main/resources/application-dev.yml` is the dev profile of `./mvnw spring-boot:run`.
-- `src/test/resources/application-test.yml` is the **test** profile. You create it in the lab's Setup step.
+- `src/test/resources/application-test.yml` contains the test profile settings.
 
-## Notes for the tests (Spring Boot 4)
+## Running the unit tests
 
-Spring Boot 4 moved the test support into new packages. These imports are the ones that work here:
+Run the suite from the `shop-tests` directory.
 
-| You use | Import |
-|---------|--------|
-| `@WebMvcTest` | `org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest` |
-| `@DataJpaTest` | `org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest` |
-| `TestEntityManager` | `org.springframework.boot.jpa.test.autoconfigure.TestEntityManager` |
-| `@RestClientTest` | `org.springframework.boot.restclient.test.autoconfigure.RestClientTest` |
-| `TestRestTemplate` | `org.springframework.boot.resttestclient.TestRestTemplate` |
-| `@AutoConfigureTestRestTemplate` | `org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate` |
-| `@MockitoBean` | `org.springframework.test.context.bean.override.mockito.MockitoBean` |
-| `@ServiceConnection` | `org.springframework.boot.testcontainers.service.connection.ServiceConnection` |
-
-Three things that are easy to miss:
-
-- A `@SpringBootTest` only has a `TestRestTemplate` bean when the class also carries
-  `@AutoConfigureTestRestTemplate`.
-- `@WebMvcTest` does not load `SecurityConfig`. When a test needs the real rules (roles, no CSRF), add
-  `@Import(SecurityConfig.class)` **and** a `@MockitoBean JwtService`, because the security chain needs one.
-- `./mvnw test -Dtest='edu.itc.shop.regression.**'` runs every test of one package (two stars).
-
-## Running the tests
+**macOS/Linux**
 
 ```bash
-./mvnw test                      # unit and slice tests (Surefire)
-./mvnw verify                    # after Task 5: also the *IT classes (Failsafe) and the coverage gate
-./mvnw test -Dtest=MoneyTest     # one class
+./mvnw test
 ```
 
-Describe here how to run your end-to-end test when you do the challenge.
+**Windows PowerShell**
+
+```powershell
+.\mvnw.cmd test
+```
+
+To run one class, add `-Dtest=MoneyTest`. Quote it as `'-Dtest=MoneyTest'` in PowerShell.
+
+| Task | Completed test coverage |
+|------|-------------------------|
+| 1 | JUnit unit tests for `Money` and `PricingService`, including rounding, currency validation, and VAT calculations. |
+| 2 | Parameterized tests for pricing and domain rules, plus repeated tests for order ID format and uniqueness. |
+| 3 | Mockito unit tests for `ProductService`, reusable fixtures provided by `ProductBuilder` and the `Products` Object Mother, and a `MoneyFormatter` spy test. |
+
+## Pending work
+
+Task 4 slice tests and Task 5 integration tests, Testcontainers setup and execution, JaCoCo coverage, and GitHub Actions CI are pending. The POM declares Testcontainers dependencies for future integration tests.
