@@ -80,3 +80,16 @@ A complete Task 1 timing comparison could not be established because MoneyTest r
 - JWT filter tests verified missing, valid and expired tokens.
 - All 12 Task 4 tests passed after integrating Tasks 1–3.
 - No production code was modified.
+
+
+### Task 5 — JaCoCo Coverage Analysis
+
+The complete Lab-06 test suite achieved **82.9% line coverage**, satisfying the required 80% coverage threshold.
+
+The three least-covered classes are:
+
+1. **ProductPageController** — 33.3% line coverage. The product page functionality needs additional test coverage.
+2. **ProductService** — 68.2% line coverage. Some service logic and branches remain untested.
+3. **ApiExceptionHandler** — 75.0% line coverage. Some exception-handling paths remain untested.
+
+JaCoCo's coverage gate passed, and the GitHub Actions CI workflow completed successfully.

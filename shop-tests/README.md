@@ -141,3 +141,33 @@ To run one class, add `-Dtest=MoneyTest`. Quote it as `'-Dtest=MoneyTest'` in Po
 ## Pending work
 
 Task 4 slice tests and Task 5 integration tests, Testcontainers setup and execution, JaCoCo coverage, and GitHub Actions CI are pending. The POM declares Testcontainers dependencies for future integration tests.
+
+
+## Lab-06 — Task 5: Integration Testing and CI
+
+### Test Results
+
+- Full-stack API integration tests: Passed
+- PostgreSQL Testcontainers integration tests: Passed
+- External Price API tests: Passed
+- JaCoCo line coverage: **82.9%**
+- Required coverage threshold: **80%**
+- GitHub Actions CI: Passed
+
+### Continuous Integration
+
+GitHub Actions automatically runs the Maven verification process on pushes and pull requests.
+
+**Successful CI run:** [Lab-06 Task 5 — GitHub Actions](https://github.com/ratanakpanhasay/lab02-Spring-Framework-group05/actions/runs/49807485510)
+
+### Running the Tests
+
+```bash
+# Unit and slice tests
+mvn test
+
+# Unit tests, integration tests and coverage verification
+mvn clean verify
+```
+
+PostgreSQL integration tests require Docker. If Docker is unavailable, Testcontainers skips the PostgreSQL tests.
