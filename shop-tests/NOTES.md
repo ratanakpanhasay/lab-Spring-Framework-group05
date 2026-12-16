@@ -51,3 +51,32 @@ The three classes with the lowest coverage:
 - Negative verification checks that a failed price lookup never triggers a save and that an invalid restock performs only a repository lookup and never calls the price client.
 - The `MoneyFormatter` spy uses the real German currency formatter for 49.90 and returns a stubbed `n/a` for zero. The test verifies two calls to `format`.
 - Running `ProductServiceTest#reportsMissingProductById` by itself with a temporary price stub produced the strict-stubbing error shown above. The test exercises a repository lookup, so the price stub was unused. Removing it let the test pass with strict stubbing enabled.
+
+
+
+## Task 4: Slice testing and performance comparison
+
+| Test class | Tests | Failures | Errors | Time |
+|---|---:|---:|---:|---:|
+| ProductControllerTest | 5 | 0 | 0 | 0.077 s |
+| ProductRepositoryTest | 3 | 0 | 0 | 1.533 s |
+| ProductQueryTest | 1 | 0 | 0 | 0.042 s |
+| JwtFilterTest | 3 | 0 | 0 | 0.443 s |
+| Total | 12 | 0 | 0 | 2.095 s |
+
+### Performance comparison with Task 1
+
+The IdGeneratorTest unit tests completed 200 executions in 0.067 seconds, while the 12 slice tests completed in 2.095 seconds.
+
+Slice tests take longer because they initialize parts of the Spring application context, configure Spring Security, and use an embedded H2 database for repository testing. Unit tests execute directly without these additional components.
+
+A complete Task 1 timing comparison could not be established because MoneyTest reported zero executed tests.
+
+### Test results
+
+- Controller tests verified HTTP 200, 400, 401, 403 and 404 responses.
+- Repository tests verified derived queries and the unique SKU constraint.
+- SQL fixture testing verified the price-based count query.
+- JWT filter tests verified missing, valid and expired tokens.
+- All 12 Task 4 tests passed after integrating Tasks 1–3.
+- No production code was modified.
